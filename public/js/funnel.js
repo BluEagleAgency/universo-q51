@@ -112,7 +112,7 @@
         <div class="cart-empty-state">
           <p style="color: var(--color-text-sub); margin-bottom: 20px;">Seu carrinho está vazio.</p>
           <button class="btn-dialog-add-pass" id="btn-add-from-empty">
-            Garantir Passe Fundador · R$ 110,00
+            Garantir Passe Fundador · R$ 109,90
           </button>
         </div>
       `;
@@ -123,18 +123,15 @@
     }
 
     const isShipping = cart.delivery === 'shipping';
-    const deliverySummary = isShipping ? 'Envio pelos Correios (sob consulta)' : 'Retirada gratuita no Marco Fundador (21/11)';
-    const waText = encodeURIComponent(
-      `Olá! Tenho interesse em garantir meu Passe Fundador do Universo Q51 (R$ 110,00).\nEntrega: ${deliverySummary}.\nPor favor, me envie as instruções oficiais de pagamento.`
-    );
+    const hotmartCheckoutUrl = 'https://pay.hotmart.com/Q104268557O';
 
     cartBody.innerHTML = `
       <div class="cart-item-row">
         <div class="cart-item-details">
           <div class="cart-item-title">Passe Fundador Q51</div>
-          <div class="cart-item-desc">2 Livros Físicos + Acervo Digital + 2 Chances Douradas</div>
+          <div class="cart-item-desc">2 Livros Físicos + Acervo Digital + 2 Chances das Chaves</div>
           <div style="margin-top: 6px; font-weight: 700; font-size: 14px;" class="price-tag-pass">
-            R$ 110,00 <span style="font-size: 11.5px; font-weight: normal; color: var(--color-text-sub);">(ou até 3× de R$ 39,90)</span>
+            R$ 109,90 <span style="font-size: 11.5px; font-weight: normal; color: var(--color-text-sub);">(Pix, cartão ou boleto na Hotmart)</span>
           </div>
         </div>
         <div class="cart-item-qty-wrap">
@@ -163,7 +160,7 @@
       <div class="cart-totals-box">
         <div class="cart-totals-row">
           <span>Subtotal:</span>
-          <span>R$ 110,00</span>
+          <span>R$ 109,90</span>
         </div>
         <div class="cart-totals-row">
           <span>Entrega:</span>
@@ -171,21 +168,21 @@
         </div>
         <div class="cart-totals-row cart-total-final">
           <span>Total à vista:</span>
-          <span class="price-tag-pass">R$ 110,00</span>
+          <span class="price-tag-pass">R$ 109,90</span>
         </div>
       </div>
 
       <div class="checkout-actions-block">
-        <!-- Opção 1: Compra direta com a Agência / Pix ou Cartão -->
+        <!-- Opção 1: Checkout Direto Oficial na Hotmart -->
         <a 
-          href="https://wa.me/5531983040444?text=${waText}" 
+          href="${hotmartCheckoutUrl}" 
           target="_blank" 
           rel="noopener noreferrer" 
           class="btn-checkout-primary-wa"
-          id="btn-whatsapp-checkout"
+          id="btn-hotmart-checkout"
         >
-          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
-          <span>Pagar Online via WhatsApp Oficial ↗</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <span>Garantir Agora na Hotmart · R$ 109,90 ↗</span>
         </a>
 
         <!-- Opção 2: Reserva Oficial para pagar na Livraria -->
